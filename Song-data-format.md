@@ -24,7 +24,7 @@ with its opcode and operands (if appropriate).
 | Notes (wlen)         | 3      | $50-$5d | wlen  | 0..65535   |      |               |
 | Notes (wq)           | 3      | $60-$6d | wq    | 0..65535   |      |               |
 | Notes (wlen+wq)      | 5      | $70-$7d | wlen  | 0..65535   | wq   | 0..65535      |
-| Pattern              | 3      | $80     | pat   | (pointer)  |      |               |
+| Track Loop           | 1      | $80     |       |            |      |               |
 | Loop Start Marker    | 2      | $81     | times | 1..255     |      |               |
 | Loop End Marker      | 1      | $82     |       |            |      |               |
 | Note Length          | 2      | $83     | len   | 0..255     |      |               |
@@ -35,21 +35,17 @@ with its opcode and operands (if appropriate).
 | Increase Octave      | 1      | $88     |       |            |      |               |
 | Decrease Octave      | 1      | $89     |       |            |      |               |
 | Transpose            | 2      | $8a     | v     | -127..128  |      |               |
-| Volume               | 2      | $8b     | v     | 0..15      |      |               |
-| Increase Volume      | 1      | $8c     |       |            |      |               |
-| Decrease Volume      | 1      | $8d     |       |            |      |               |
-| Pitch                | 2      | $8e     | v     | -127..128  |      |               |
-| ADSR Envelope        | 3      | $8f     | ad    | 0..65535   | sr   | 0..65535      |
-| Filter Type          | 2      | $90     | type  | 0..7       |      |               |
-| Waveform             | 3      | $91     | v     | 0..15      |      |               |
-| Pulse Width          | 3      | $92     | v     | 0..65535   |      |               |
-| Waveform Seq         | 3      | $93     | seq   | (pointer)  |      |               |
-| PWM Seq              | 3      | $94     | wseq  | (pointer)  |      |               |
-| Note Seq             | 3      | $95     | seq   | (pointer)  |      |               |
-| Pitch Seq            | 3      | $96     | seq   | (pointer)  |      |               |
-| Absolute Pitch Seq   | 3      | $97     | wseq  | (pointer)  |      |               |
-| Cutoff Frequency Seq | 3      | $98     | wseq  | (pointer)  |      |               |
-| Resonance Seq        | 3      | $99     | seq   | (pointer)  |      |               |
+| Detune               | 2      | $8b     | v     | -127..128  |      |               |
+| Timbre               | 2      | $8c     | type  | 0..7       |      |               |
+| Volume               | 2      | $8d     | v     | 0..15      |      |               |
+| Increase Volume      | 1      | $8e     |       |            |      |               |
+| Decrease Volume      | 1      | $8f     |       |            |      |               |
+| Inc/Dec Volume (N)   | 2      | $90     | v     | -127..128  |      |               |
+| Pitch Sweep          | 2      | $91     | v     | 0..255     |      |               |
+| Volume Envelope      | 2      | $92     | macro | 0..255     |      |               |
+| Note Envelope        | 2      | $93     | macro | 0..255     |      |               |
+| Timbre Envelope      | 2      | $94     | macro | 0..255     |      |               |
+| Pitch Envelope       | 2      | $95     | macro | 0..255     |      |               |
 
 #### Notes
 
@@ -60,12 +56,7 @@ with its opcode and operands (if appropriate).
 * `q` and `wq` operands represents quantization length, in byte and word sizes.
   Quantization length is expressed in *frames*.
 
-* `ad` and `sr` operands refer to SID registers for Attack-Decay and
-  Sustain-Release respectively.
-
-* `seq` and `wseq` operands are pointers to 8-bit and 16-bit sequences
-  respectively (see below).
-
+* `macro` operands are indexes to the corresponding macro table, and refer to 8-bit or 16-bit sequences (see below).
 
 ## Sequences
 
