@@ -71,40 +71,31 @@ with its opcode and operands (if appropriate).
 
 Similarly to song sequences, integer sequences have instructions with operands.
 
-* `JumpMarker`: When used, player will track that position and go back there
-  once sequence finishes.  This will make the sequence loop indefinitely.
+* `LoopMarker`: When used, player will loop between loop marker and release marker (or end of sequence, if not available), until note is released.
+
+* `ReleaseMarker`: When used, player will stop at release marker while note is on (or loop between loop marker, if available), and continue playing when note is released.
 
 * `Value`: A single value.  Operand is a byte or word for an 8-bit or 16-bit
   sequence respectively.
 
-* `Repeat`: Repeats `val` a number of times specified by `times`.
-
-  An MML Repeat value is converted to one or multiple `Repeat` instructions,
-  unless the repeat number is lesser than 255.
-
-* `Loop`: Generates a subsequence of values using `val` as a
-  starting value and for each frame, adding `step` value to it a number of
-  times specified by `times`.
-
-  An MML Range is converted to one or multiple `LoopStep` instructions,
-  depending on the number (`times`) and size (`step`) of the original range
-  step.
-
-
 #### 8-bit sequences
 
-| Instruction  | Length | Opcode | Op 1  | Range  | Op 2  | Range  | Op 3 | Range     |
-|--------------|--------|--------|-------|--------|-------|--------|------|-----------|
-| JumpMarker   | 1      | $00    |       |        |       |        |      |           |
-| Value        | 2      | $02    | val   | 0..255 |       |        |      |           |
-| Repeat       | 3      | $04    | val   | 0..255 | times | 1..255 |      |           |
-| Loop         | 4      | $06    | val   | 0..255 | times | 1..255 | step | -128..127 |
+Values have a range of 0 and 252.
+
+| Instruction   | Length | Opcode  |
+|---------------|--------|---------|
+| Value         | 1      | $00-$fc |
+| LoopMarker    | 1      | $fd     |
+| ReleaseMarker | 1      | $fe     |
+| End           | 1      | $ff     |
 
 #### 16-bit sequences
 
-| Instruction  | Length | Opcode | Op 1  | Range    | Op 2  | Range    | Op 3 | Range     |
-|--------------|--------|--------|-------|----------|-------|----------|------|-----------|
-| JumpMarker   | 1      | $08    |       |          |       |          |      |           |
-| Value        | 3      | $0a    | val   | 0..65535 |       |          |      |           |
-| Repeat       | 4      | $0c    | val   | 0..65535 | times | 1..255   |      |           |
-| Loop         | 5      | $0e    | val   | 0..65535 | times | 1..255   | step | -128..127 |
+Values have a range of 0 and 65532, and are encoded in little endian (low byte first). For example, `$ff56` -> $56, $ff`. This way, the decoder knows that `$ff` is the high byte of a Value, and not the End opcode.
+
+| Instruction   | Length | Opcode      |
+|---------------|--------|-------------|
+| Value         | 2      | $0000-$fffc |
+| LoopMarker    | 1      | $fd         |
+| ReleaseMarker | 1      | $fe         |
+| End           | 1      | $ff         |
