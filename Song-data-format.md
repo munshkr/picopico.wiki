@@ -21,28 +21,47 @@ with its opcode and operands (if appropriate).
 | Notes (len)          | 2      | $10-$1d | len   | 0..255     |      |               |
 | Notes (q)            | 2      | $20-$2d | q     | 0..255     |      |               |
 | Notes (len+q)        | 3      | $30-$3d | len   | 0..255     | q    | 0..255        |
+| Notes (wlen)         | 3      | $50-$5d | wlen  | 0..65535   |      |               |
+| Notes (wq)           | 3      | $60-$6d | wq    | 0..65535   |      |               |
+| Notes (wlen+wq)      | 5      | $70-$7d | wlen  | 0..65535   | wq   | 0..65535      |
 | Pattern              | 3      | $80     | pat   | (pointer)  |      |               |
 | Loop Start Marker    | 2      | $81     | times | 1..255     |      |               |
 | Loop End Marker      | 1      | $82     |       |            |      |               |
 | Note Length          | 2      | $83     | len   | 0..255     |      |               |
-| Quantization Length  | 2      | $84     | q     | 0..255     |      |               |
-| Octave               | 2      | $85     | v     | 0..7       |      |               |
-| Increase Octave      | 1      | $86     |       |            |      |               |
-| Decrease Octave      | 1      | $87     |       |            |      |               |
-| Transpose            | 2      | $88     | v     | -127..128  |      |               |
-| Volume               | 2      | $89     | v     | 0..15      |      |               |
-| Increase Volume      | 1      | $8a     |       |            |      |               |
-| Decrease Volume      | 1      | $8b     |       |            |      |               |
-| Pitch                | 2      | $8c     | v     | -127..128  |      |               |
-| Note Seq             | 3      | $8d     | seq   | (pointer)  |      |               |
-| Pitch Seq            | 3      | $8e     | seq   | (pointer)  |      |               |
-| Absolute Pitch Seq   | 3      | $8f     | wseq  | (pointer)  |      |               |
+| Note Length (word)   | 3      | $84     | wlen  | 0..65535   |      |               |
+| Quantization Length  | 2      | $85     | q     | 0..255     |      |               |
+| Quant. Length (word) | 3      | $86     | wq    | 0..65535   |      |               |
+| Octave               | 2      | $87     | v     | 0..7       |      |               |
+| Increase Octave      | 1      | $88     |       |            |      |               |
+| Decrease Octave      | 1      | $89     |       |            |      |               |
+| Transpose            | 2      | $8a     | v     | -127..128  |      |               |
+| Volume               | 2      | $8b     | v     | 0..15      |      |               |
+| Increase Volume      | 1      | $8c     |       |            |      |               |
+| Decrease Volume      | 1      | $8d     |       |            |      |               |
+| Pitch                | 2      | $8e     | v     | -127..128  |      |               |
+| ADSR Envelope        | 3      | $8f     | ad    | 0..65535   | sr   | 0..65535      |
+| Filter Type          | 2      | $90     | type  | 0..7       |      |               |
+| Waveform             | 3      | $91     | v     | 0..15      |      |               |
+| Pulse Width          | 3      | $92     | v     | 0..65535   |      |               |
+| Waveform Seq         | 3      | $93     | seq   | (pointer)  |      |               |
+| PWM Seq              | 3      | $94     | wseq  | (pointer)  |      |               |
+| Note Seq             | 3      | $95     | seq   | (pointer)  |      |               |
+| Pitch Seq            | 3      | $96     | seq   | (pointer)  |      |               |
+| Absolute Pitch Seq   | 3      | $97     | wseq  | (pointer)  |      |               |
+| Cutoff Frequency Seq | 3      | $98     | wseq  | (pointer)  |      |               |
+| Resonance Seq        | 3      | $99     | seq   | (pointer)  |      |               |
 
 #### Notes
 
-* `len` operand represents the note lengths.
+* `len` operand represents the note lengths and is expressed in *frames*.
 
-* `q` operand represents quantization length.
+* `wlen` is the same as `len` but operand is a word instead of a byte.
+
+* `q` and `wq` operands represents quantization length, in byte and word sizes.
+  Quantization length is expressed in *frames*.
+
+* `ad` and `sr` operands refer to SID registers for Attack-Decay and
+  Sustain-Release respectively.
 
 * `seq` and `wseq` operands are pointers to 8-bit and 16-bit sequences
   respectively (see below).
