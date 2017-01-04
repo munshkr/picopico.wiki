@@ -1,5 +1,3 @@
-# MML Reference
-
 This is mostly taken from http://nesdev.com/mckc-e.txt
 
 ## Voices
