@@ -42,10 +42,10 @@ with its opcode and operands (if appropriate).
 | Decrease Volume      | 1      | $8f     |       |            |      |               |
 | Inc/Dec Volume (N)   | 2      | $90     | v     | -127..128  |      |               |
 | Pitch Sweep          | 2      | $91     | v     | 0..255     |      |               |
-| Volume Envelope      | 2      | $92     | macro | 0..255     |      |               |
-| Note Envelope        | 2      | $93     | macro | 0..255     |      |               |
-| Timbre Envelope      | 2      | $94     | macro | 0..255     |      |               |
-| Pitch Envelope       | 2      | $95     | macro | 0..255     |      |               |
+| Volume Envelope      | 2      | $92     | seq   | 0..255     |      |               |
+| Note Envelope        | 2      | $93     | seq   | 0..255     |      |               |
+| Timbre Envelope      | 2      | $94     | seq   | 0..255     |      |               |
+| Pitch Envelope       | 2      | $95     | seq   | 0..255     |      |               |
 
 #### Notes
 
@@ -56,15 +56,19 @@ with its opcode and operands (if appropriate).
 * `q` and `wq` operands represents quantization length, in byte and word sizes.
   Quantization length is expressed in *frames*.
 
-* `macro` operands are indexes to the corresponding macro table, and refer to 8-bit or 16-bit sequences (see below).
+* `macro` operands are indexes to the corresponding macro table, and refer to
+  8-bit or 16-bit sequences (see below).
 
 ## Sequences
 
 Similarly to song sequences, integer sequences have instructions with operands.
 
-* `LoopMarker`: When used, player will loop between loop marker and release marker (or end of sequence, if not available), until note is released.
+* `LoopMarker`: When used, player will loop between loop marker and release
+  marker (or end of sequence, if not available), until note is released.
 
-* `ReleaseMarker`: When used, player will stop at release marker while note is on (or loop between loop marker, if available), and continue playing when note is released.
+* `ReleaseMarker`: When used, player will stop at release marker while note is
+  on (or loop between loop marker, if available), and continue playing when
+  note is released.
 
 * `Value`: A single value.  Operand is a byte or word for an 8-bit or 16-bit
   sequence respectively.
@@ -82,7 +86,9 @@ Values have a range of 0 and 252.
 
 #### 16-bit sequences
 
-Values have a range of 0 and 65532, and are encoded in little endian (low byte first). For example, `$ff56` -> $56, $ff`. This way, the decoder knows that `$ff` is the high byte of a Value, and not the End opcode.
+Values have a range of 0 and 65532, and are encoded in little endian (low byte
+first). For example, `$ff56 -> $56, $ff`. This way, the decoder knows that
+`$ff` is the high byte of a Value, and not the End opcode.
 
 | Instruction   | Length | Opcode      |
 |---------------|--------|-------------|
