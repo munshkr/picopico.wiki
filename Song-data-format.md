@@ -40,7 +40,6 @@ with its opcode and operands (if appropriate).
 | Volume               | 2      | $8d     | v     | 0..15      |      |               |
 | Increase Volume      | 1      | $8e     |       |            |      |               |
 | Decrease Volume      | 1      | $8f     |       |            |      |               |
-| Inc/Dec Volume (N)   | 2      | $90     | v     | -127..128  |      |               |
 | Pitch Sweep          | 2      | $91     | v     | 0..255     |      |               |
 | Volume Envelope      | 2      | $92     | seq   | 0..255     |      |               |
 | Note Envelope        | 2      | $93     | seq   | 0..255     |      |               |
