@@ -75,5 +75,5 @@ Sequence are implemented as byte arrays, with values in the range of 0 and 252. 
 |---------------|--------|---------|
 | End           | 1      | $00     |
 | Value         | 1      | $01-$fd |
-| LoopMarker    | 1      | $fd     |
-| ReleaseMarker | 1      | $fe     |
+| LoopMarker    | 1      | $fe     |
+| ReleaseMarker | 1      | $ff     |
