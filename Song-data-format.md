@@ -55,43 +55,24 @@ with its opcode and operands (if appropriate).
 * `q` and `wq` operands represents quantization length, in byte and word sizes.
   Quantization length is expressed in *frames*.
 
-* `macro` operands are indexes to the corresponding macro table, and refer to
-  8-bit or 16-bit sequences (see below).
+* `seq` operands are indexes to the corresponding sequence table (see below).
 
 ## Sequences
 
-Similarly to song sequences, integer sequences have instructions with operands.
+Sequence are implemented as byte arrays, with values in the range of 0 and 252.  These sequences are currently being used for envelopes whose values are not bigger than 16, so it's good enough. Values are specified with bytes `0x1` to `0xfd` (i.e substract 1 to byte to get real value). `0x00`, `0xfe` and `0xff` are reserved for commands:
 
-* `LoopMarker`: When used, player will loop between loop marker and release
+* `End` (`0x00`): Marks the end of a sequence (same as in Song sequences)
+
+* `LoopMarker` (`0xfe`): When used, player will loop between loop marker and release
   marker (or end of sequence, if not available), until note is released.
 
-* `ReleaseMarker`: When used, player will stop at release marker while note is
+* `ReleaseMarker` (`0xff`): When used, player will stop at release marker while note is
   on (or loop between loop marker, if available), and continue playing when
   note is released.
 
-* `Value`: A single value.  Operand is a byte or word for an 8-bit or 16-bit
-  sequence respectively.
-
-#### 8-bit sequences
-
-Values have a range of 0 and 252.
-
 | Instruction   | Length | Opcode  |
 |---------------|--------|---------|
-| Value         | 1      | $00-$fc |
+| End           | 1      | $00     |
+| Value         | 1      | $01-$fd |
 | LoopMarker    | 1      | $fd     |
 | ReleaseMarker | 1      | $fe     |
-| End           | 1      | $ff     |
-
-#### 16-bit sequences
-
-Values have a range of 0 and 65532, and are encoded in little endian (low byte
-first). For example, `$ff56 -> $56, $ff`. This way, the decoder knows that
-`$ff` is the high byte of a Value, and not the End opcode.
-
-| Instruction   | Length | Opcode      |
-|---------------|--------|-------------|
-| Value         | 2      | $0000-$fffc |
-| LoopMarker    | 1      | $fd         |
-| ReleaseMarker | 1      | $fe         |
-| End           | 1      | $ff         |
