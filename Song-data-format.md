@@ -5,27 +5,28 @@ with its opcode and operands (if appropriate).
 
 | Instruction          | Length | Opcode  | Op 1  | Range      | Op 2 | Range         |
 |----------------------|--------|---------|-------|------------|------|---------------|
-| Note: C              | 1      | $00     |       |            |      |               |
-| Note: C# / Db        | 1      | $01     |       |            |      |               |
-| Note: D              | 1      | $02     |       |            |      |               |
-| Note: D# / Eb        | 1      | $03     |       |            |      |               |
-| Note: E              | 1      | $04     |       |            |      |               |
-| Note: F              | 1      | $05     |       |            |      |               |
-| Note: F# / Gb        | 1      | $06     |       |            |      |               |
-| Note: G              | 1      | $07     |       |            |      |               |
-| Note: G# / Ab        | 1      | $08     |       |            |      |               |
-| Note: A              | 1      | $09     |       |            |      |               |
-| Note: A# / Bb        | 1      | $0a     |       |            |      |               |
-| Note: B              | 1      | $0b     |       |            |      |               |
-| Note: Rest           | 1      | $0c     |       |            |      |               |
-| Notes (len)          | 2      | $10-$1d | len   | 0..255     |      |               |
-| Notes (q)            | 2      | $20-$2d | q     | 0..255     |      |               |
-| Notes (len+q)        | 3      | $30-$3d | len   | 0..255     | q    | 0..255        |
-| Notes (wlen)         | 3      | $50-$5d | wlen  | 0..65535   |      |               |
-| Notes (wq)           | 3      | $60-$6d | wq    | 0..65535   |      |               |
-| Notes (wlen+wq)      | 5      | $70-$7d | wlen  | 0..65535   | wq   | 0..65535      |
+| End                  | 1      | $00     |       |            |      |               |
+| Note: C              | 1      | $01     |       |            |      |               |
+| Note: C# / Db        | 1      | $02     |       |            |      |               |
+| Note: D              | 1      | $03     |       |            |      |               |
+| Note: D# / Eb        | 1      | $04     |       |            |      |               |
+| Note: E              | 1      | $05     |       |            |      |               |
+| Note: F              | 1      | $06     |       |            |      |               |
+| Note: F# / Gb        | 1      | $07     |       |            |      |               |
+| Note: G              | 1      | $08     |       |            |      |               |
+| Note: G# / Ab        | 1      | $09     |       |            |      |               |
+| Note: A              | 1      | $0a     |       |            |      |               |
+| Note: A# / Bb        | 1      | $0b     |       |            |      |               |
+| Note: B              | 1      | $0c     |       |            |      |               |
+| Note: Rest           | 1      | $0d     |       |            |      |               |
+| Notes (len)          | 2      | $11-$1d | len   | 0..255     |      |               |
+| Notes (q)            | 2      | $21-$2d | q     | 0..255     |      |               |
+| Notes (len+q)        | 3      | $31-$3d | len   | 0..255     | q    | 0..255        |
+| Notes (wlen)         | 3      | $51-$5d | wlen  | 0..65535   |      |               |
+| Notes (wq)           | 3      | $61-$6d | wq    | 0..65535   |      |               |
+| Notes (wlen+wq)      | 5      | $71-$7d | wlen  | 0..65535   | wq   | 0..65535      |
 | Track Loop           | 1      | $80     |       |            |      |               |
-| Loop Start Marker    | 2      | $81     | times | 1..255     |      |               |
+| Loop Start Marker    | 2      | $81     | times | 0..255     |      |               |
 | Loop End Marker      | 1      | $82     |       |            |      |               |
 | Note Length          | 2      | $83     | len   | 0..255     |      |               |
 | Note Length (word)   | 3      | $84     | wlen  | 0..65535   |      |               |
